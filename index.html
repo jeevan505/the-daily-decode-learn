@@ -14,18 +14,18 @@ header{position:sticky;top:0;z-index:20;background:rgba(11,18,32,.94);backdrop-f
 .nav{max-width:var(--max);margin:auto;display:flex;align-items:center;gap:14px;padding:13px 20px;flex-wrap:wrap}
 .logo{font-weight:900;font-size:20px;color:#fff;white-space:nowrap}.logo span{color:var(--amber)}
 .nav nav{display:flex;gap:6px;flex-wrap:wrap;margin-left:auto}
-.nav nav a{color:var(--ink);font-weight:600;font-size:15px;padding:7px 12px;border-radius:999px}
+.nav nav a{color:var(--ink);font-weight:700;font-size:15px;padding:12px 16px;min-height:48px;display:inline-flex;align-items:center;border-radius:999px;border:1px solid var(--line)}
 .nav nav a:hover,.nav nav a.on{background:var(--card);text-decoration:none;color:var(--amber)}
 main{max-width:var(--max);margin:auto;padding:0 20px 64px;width:100%}
 .hero{padding:52px 0 8px;text-align:center}.hero h1{font-size:clamp(32px,6vw,56px);line-height:1.12;margin:0 0 14px}.hero h1 em{color:var(--amber);font-style:normal}
 .hero p,.sub{color:var(--muted);font-size:17px;max-width:780px}.hero p{margin:0 auto 22px}
-.btn{display:inline-block;background:var(--amber);color:#1A1200;font-weight:800;padding:12px 22px;border-radius:999px;margin:4px;border:1px solid var(--amber);cursor:pointer;font-size:15px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;background:var(--amber);color:#1A1200;font-weight:800;padding:12px 22px;border-radius:999px;margin:4px;border:1px solid var(--amber);cursor:pointer;font-size:15px}
 .btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
 .carousel{position:relative;overflow:hidden;border-radius:var(--radius);border:1px solid var(--line);margin:28px 0;background:linear-gradient(135deg,var(--navy2),#0D2B3A)}
 .slides{display:flex;transition:transform .55s ease}.slide{min-width:100%;padding:42px 36px}
 .tag{color:var(--cyan);font-weight:800;letter-spacing:.08em;text-transform:uppercase;font-size:12px}
 .slide h2{font-size:clamp(25px,4.5vw,40px);margin:8px 0;line-height:1.2}.slide p{color:var(--muted);max-width:680px}
-.dots{text-align:center;padding:0 0 16px}.dots button{width:11px;height:11px;border-radius:50%;border:0;margin:0 4px;background:#3A4C74;cursor:pointer;padding:0}.dots button.on{background:var(--amber)}
+.dots{text-align:center;padding:0 0 16px}.dots button{width:28px;height:28px;border-radius:50%;border:0;margin:0 4px;background:#3A4C74;cursor:pointer;padding:0}.dots button.on{background:var(--amber)}
 .arrow{position:absolute;top:40%;background:rgba(11,18,32,.75);color:#fff;border:1px solid var(--line);width:40px;height:40px;border-radius:50%;cursor:pointer;font-size:18px;z-index:2}
 #prev{left:12px}#next{right:12px}
 section{padding:36px 0 4px}h2.sec{font-size:clamp(24px,4vw,30px);margin:0 0 6px;line-height:1.25}
@@ -47,7 +47,7 @@ th,td{padding:12px 15px;text-align:left;border-bottom:1px solid var(--line);font
 details{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 18px;margin:10px 0}summary{cursor:pointer;font-weight:700}
 .pager{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:38px 0 0}
 footer{border-top:1px solid var(--line);padding:32px 20px;text-align:center;color:var(--muted);font-size:14px}
-@media(max-width:700px){main{padding:0 14px 52px}.nav{padding:11px 14px}.nav nav{margin-left:0}.nav nav a{padding:6px 9px;font-size:14px}.slide{padding:32px 22px}.arrow{display:none}.grid{grid-template-columns:1fr}.hero{padding:38px 0 4px}.btn{display:block;text-align:center;margin:8px 0}.pager .btn{flex:1}}
+@media(max-width:700px){main{padding:0 14px 52px}.nav{padding:11px 14px}.nav nav{margin-left:0;width:100%}.nav nav a{flex:1;justify-content:center;font-size:14px}.slide{padding:32px 22px}.arrow{display:block;width:52px;height:52px;top:auto;bottom:44px}.grid{grid-template-columns:1fr}.hero{padding:38px 0 4px}.btn{display:block;text-align:center;margin:8px 0}.pager .btn{flex:1}}
 @media(min-width:701px){.grid{grid-template-columns:repeat(auto-fill,minmax(300px,1fr))}}
 </style></head><body>
 <header><div class="nav"><a class="logo" href="#/">The Daily <span>Decode</span> Learn</a>
@@ -65,12 +65,12 @@ function home(){
  const slides=DATA.courses.map(c=>{const ls=DATA.lessons.filter(l=>l.course===c);return `<div class="slide"><div class="tag">${esc(c)} · ${ls.length} full lessons</div><h2>${esc(c)}: basic to advanced</h2><p>${esc(ls[0].focus)}</p><a class="btn" href="#/course/${slug(c)}">Open Course</a></div>`}).join('');
  app.innerHTML=`<div class="hero"><h1>Learn AI, Rust &amp; FDE<br><em>from zero to job-ready</em></h1><p>Full free lessons on this page — diagrams, examples, real-life scenarios, positives &amp; negatives, how to use / what not to use, practice and quiz. Nothing skipped.</p><a class="btn" href="#/lesson/1">Start Lesson 1</a><a class="btn ghost" href="#/lessons">Browse All ${DATA.lessons.length} Lessons</a></div>
  <div class="carousel"><button class="arrow" id="prev">‹</button><div class="slides" id="slides">${slides}</div><button class="arrow" id="next">›</button><div class="dots" id="dots"></div></div>
- <section><h2 class="sec">Search any topic</h2><p class="sub">Type AI agent, ownership, resume, RAG… full lesson opens here.</p><input class="search" id="q" placeholder="Search lessons…"><div class="grid" id="results"></div></section>
+ <section><h2 class="sec">Search any topic</h2><p class="sub">Type AI agent, ownership, resume, RAG… full lesson opens here.</p><label for="q" style="font-weight:800">🔎 Search lessons</label><input class="search" id="q" placeholder="Type topic: AI agent, Rust, resume…"><div class="grid" id="results"></div></section>
  ${DATA.courses.map(c=>`<section><h2 class="sec">${esc(c)}</h2><p class="sub">Basic to advanced, in learning order. <a href="#/course/${slug(c)}">Open full course →</a></p><div class="grid">${DATA.lessons.filter(l=>l.course===c).slice(0,3).map(card).join('')}</div></section>`).join('')}`;
  let i=0;const sl=document.getElementById('slides'),dots=document.getElementById('dots');
  DATA.courses.forEach((_,k)=>{const b=document.createElement('button');b.onclick=()=>go(k);dots.appendChild(b)});
  function go(k){i=(k+DATA.courses.length)%DATA.courses.length;sl.style.transform=`translateX(-${i*100}%)`;[...dots.children].forEach((d,j)=>d.className=j===i?'on':'')}
- document.getElementById('prev').onclick=()=>go(i-1);document.getElementById('next').onclick=()=>go(i+1);go(0);
+ document.getElementById('prev').textContent='‹ Prev';document.getElementById('prev').style.width='auto';document.getElementById('prev').style.borderRadius='999px';document.getElementById('next').textContent='Next ›';document.getElementById('next').style.width='auto';document.getElementById('next').style.borderRadius='999px';document.getElementById('prev').onclick=()=>go(i-1);document.getElementById('next').onclick=()=>go(i+1);go(0);
  setInterval(()=>{if(document.getElementById('slides'))go(i+1)},6000);
  const q=document.getElementById('q'),res=document.getElementById('results');
  function search(){const v=q.value.toLowerCase();res.innerHTML=DATA.lessons.filter(l=>!v||(l.title+l.course+l.focus+l.concepts.join(' ')).toLowerCase().includes(v)).slice(0,9).map(card).join('')||'<p class="sub">No lesson found. Try: AI, Rust, prompt, resume.</p>'}
@@ -79,7 +79,7 @@ function home(){
 function courses(){app.innerHTML=`<section><h2 class="sec">All Courses</h2><p class="sub">Five courses, basic to advanced. Finish one course fully, then move to next.</p><div class="grid">${DATA.courses.map(c=>{const ls=DATA.lessons.filter(l=>l.course===c);return `<article class="card"><div class="lvl">${ls.length} lessons</div><h3><a href="#/course/${slug(c)}">${esc(c)}</a></h3><p>${esc(ls[0].focus)}</p><div><a class="btn" href="#/course/${slug(c)}">Open Course</a></div></article>`}).join('')}</div></section>`}
 function course(s){const c=DATA.courses.find(x=>slug(x)===s)||DATA.courses[0];const ls=DATA.lessons.filter(l=>l.course===c);
  app.innerHTML=`<section><div class="tag">Course</div><h2 class="sec">${esc(c)}</h2><p class="sub">${ls.length} full lessons in order — Level 1 Beginner, Level 2 Intermediate, Level 3 Advanced.</p>${diagram(ls.slice(0,5).map(l=>l.title.split(':')[0]))}<div class="grid">${ls.map(card).join('')}</div></section>`}
-function allLessons(){app.innerHTML=`<section><h2 class="sec">All Lessons (${DATA.lessons.length})</h2><p class="sub">Every lesson opens full documentation on this website.</p><input class="search" id="q" placeholder="Search lessons…"><div class="grid" id="results"></div></section>`;
+function allLessons(){app.innerHTML=`<section><h2 class="sec">All Lessons (${DATA.lessons.length})</h2><p class="sub">Every lesson opens full documentation on this website.</p><label for="q" style="font-weight:800">🔎 Search lessons</label><input class="search" id="q" placeholder="Type topic: AI agent, Rust, resume…"><div class="grid" id="results"></div></section>`;
  const q=document.getElementById('q'),res=document.getElementById('results');
  function search(){const v=q.value.toLowerCase();res.innerHTML=DATA.lessons.filter(l=>!v||(l.title+l.course+l.focus+l.concepts.join(' ')).toLowerCase().includes(v)).map(card).join('')}
  q.oninput=search;search();}
