@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://jeevan505.github.io/the-daily-decode-learn/sitemap.xml
